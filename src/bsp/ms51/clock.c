@@ -3,8 +3,9 @@
 void ms51_clock_init(void)
 {
     /*
-     * Minimal placeholder clock setup for SDCC builds.
-     * Keep hardware-specific tuning localized in BSP.
+     * Keep clock init as explicit placeholder in baseline.
+     * Board-specific clock register configuration can be added here
+     * once a validated MS51 register map is selected.
      */
-    CKDIV = 0x00u;
+    (void)P0;
 }

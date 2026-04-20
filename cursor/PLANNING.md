@@ -46,6 +46,8 @@ Create a new MS51-only firmware repository for a 2-channel NAMUR interface using
   - Main loop integration at 20 ms period in `src/main.c`.
   - Host tests and Makefile workflow.
   - Full docs set in `docs/*`.
+  - Build and validation:
+    - `make` generates `build/namur_ms51.ihx` and `build/namur_ms51.hex`.
+    - `make test` passes host NAMUR logic tests.
 - Remaining:
-  - Execute `make` and `make test`, then fix any issues.
   - Final consistency sweep and git operations.

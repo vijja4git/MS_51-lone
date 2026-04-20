@@ -22,7 +22,7 @@ MS51-only firmware for a 2-channel NAMUR interface with SDCC firmware build and 
   - Hardware abstraction consumed by `main.c`.
 - `src/bsp/ms51/*`
   - MS51-only implementation:
-    - `clock.c`: clock placeholder setup.
+    - `clock.c`: explicit no-op clock placeholder (safe baseline for curated header).
     - `gpio.c`: DIP reads and LED writes.
     - `adc.c`: ADC init, 8-sample averaging, and ADC-to-uA conversion.
     - `delay.c`: blocking delay primitive.
@@ -67,5 +67,6 @@ MS51-only firmware for a 2-channel NAMUR interface with SDCC firmware build and 
   - No register headers or MCU specifics in `src/app/*`.
   - Register interactions only within `src/bsp/ms51/*`.
 - Added curated MS51 header with a minimal register subset and explicit SDCC-only guard to keep compatibility assumptions visible and documented.
+- Adjusted `clock.c` to a no-op placeholder after SDCC validation showed `CKDIV` is not defined in the curated subset; this preserves clean builds while keeping the extension point explicit for board-specific clock setup.
 - Added host tests to lock threshold/fault/hysteresis/NO-NC behavior independent of hardware.
 - Added complete setup/build/test documentation so a fresh clone can run both firmware and host verification workflows.

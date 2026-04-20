@@ -22,6 +22,17 @@
   - Positive: build stability with SDCC while keeping register access in one place.
   - Risk: subset may need expansion for board-specific features; documented and localized.
 
+## Decision: Keep baseline clock init as explicit no-op placeholder
+- **Alternatives considered**
+  - Write to assumed clock divider/register symbols immediately in baseline.
+  - Pull in a larger vendor-specific header just for clock symbols.
+- **Why alternatives were rejected**
+  - Assumed symbols can break SDCC builds when register maps differ.
+  - Pulling larger vendor chains increases compatibility and maintenance risk.
+- **Impact/Risk**
+  - Positive: deterministic compilation from fresh clone with curated header subset.
+  - Risk: production board must add validated clock configuration in `src/bsp/ms51/clock.c`.
+
 ## Decision: 20 ms cooperative polling loop in `main.c`
 - **Alternatives considered**
   - Interrupt-driven scheduling.
